@@ -1,0 +1,330 @@
+{
+  "common": {
+    "appName": "AgriXpert",
+    "continue": "Continue",
+    "save": "Save",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "optional": "Optional",
+    "logout": "Log out",
+    "cancel": "Cancel"
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "You can change this later in settings"
+  },
+  "login": {
+    "title": "Enter your mobile number",
+    "subtitle": "We will send a 6-digit code by SMS",
+    "mobileLabel": "Mobile number",
+    "sendCode": "Send code"
+  },
+  "otp": {
+    "title": "Enter the code",
+    "subtitle": "Sent to {{mobile}}",
+    "verify": "Verify",
+    "resendIn": "Resend code in {{seconds}} s",
+    "resend": "Resend code",
+    "changeNumber": "Change number"
+  },
+  "role": {
+    "title": "How will you use AgriXpert?",
+    "farmer": "I am a farmer",
+    "farmerHint": "Get advice from verified experts for your crops",
+    "expert": "I am an agriculture expert",
+    "expertHint": "Help farmers after your documents are verified",
+    "fixedNote": "This cannot be changed later"
+  },
+  "farmerProfile": {
+    "title": "Tell us about yourself",
+    "name": "Full name",
+    "state": "State",
+    "district": "District",
+    "taluka": "Taluka",
+    "village": "Village",
+    "email": "Email",
+    "experience": "Years of farming experience",
+    "required": "Required"
+  },
+  "consent": {
+    "title": "Your data and permissions",
+    "intro": "Choose what you allow. You can change these at any time.",
+    "LOCATION": "Use my location to fill in farm address",
+    "CAMERA": "Use the camera to take crop photos",
+    "NOTIFICATIONS": "Send me notifications about my consultations",
+    "DATA_SHARING_WITH_EXPERTS": "Share my farm details with the expert I choose",
+    "EXPERT_TYPE_SUGGESTION": "Suggest which type of expert fits my problem"
+  },
+  "home": {
+    "farmerTitle": "Namaste, {{name}}",
+    "expertTitle": "Welcome"
+  },
+  "errors": {
+    "GENERIC": "Something went wrong. Please try again.",
+    "NETWORK": "No internet connection. Check your network and try again.",
+    "MOBILE_INVALID": "Enter a valid 10-digit mobile number.",
+    "OTP_INVALID": "Incorrect code. {{attemptsLeft}} attempts left.",
+    "OTP_EXPIRED": "The code has expired. Request a new one.",
+    "OTP_TOO_MANY_ATTEMPTS": "Too many wrong attempts. Request a new code.",
+    "OTP_RESEND_TOO_SOON": "Please wait before requesting another code.",
+    "OTP_RATE_LIMITED": "Too many codes requested. Try again in an hour.",
+    "ACCOUNT_SUSPENDED": "This account is not active. Contact support.",
+    "REFRESH_INVALID": "Your session has ended. Please log in again.",
+    "ROLE_ALREADY_SET": "Your account type is already set.",
+    "VALIDATION_FAILED": "Please check the highlighted fields.",
+    "FORBIDDEN": "You are not allowed to do this.",
+    "FARM_NOT_FOUND": "This farm was not found. It may have been removed.",
+    "CYCLE_NOT_FOUND": "This crop was not found.",
+    "CYCLE_CLOSED": "This crop is closed. Start a new crop to record more activities.",
+    "CROP_NOT_FOUND": "Choose a crop from the list.",
+    "DATE_INVALID": "Please check the date.",
+    "ID_CONFLICT": "This record could not be saved. Please try again.",
+    "LOCATION_CONSENT_REQUIRED": "Allow location access to save the GPS location.",
+    "LOCATION_INCOMPLETE": "The GPS location is incomplete. Add it again or remove it.",
+    "UPLOAD_NOT_FOUND": "The photo upload was not found. Please add the photo again.",
+    "UPLOAD_INVALID_TYPE": "This file type is not supported. Use a photo.",
+    "UPLOAD_TOO_LARGE": "The file is too large.",
+    "UPLOAD_MISSING": "The photo did not finish uploading. Please try again.",
+    "UPLOAD_ALREADY_USED": "This photo was already used. Please add it again.",
+    "UPLOAD_NOT_ALLOWED": "You cannot upload this type of file here.",
+    "PROFILE_LOCKED": "Your profile cannot be changed while it is being verified.",
+    "PROFILE_REQUIRED": "Save your profile before adding documents.",
+    "SUBMISSION_INCOMPLETE": "Complete your profile and add the required documents first.",
+    "SPECIALIZATION_NOT_FOUND": "Choose specializations from the list.",
+    "DOCUMENT_NOT_FOUND": "This document was not found.",
+    "EXPERT_NOT_FOUND": "This expert was not found."
+  },
+  "photo": {
+    "camera": "Take photo",
+    "gallery": "Choose from gallery",
+    "remove": "Remove photo",
+    "uploading": "Uploading photo…"
+  },
+  "farms": {
+    "title": "My farms",
+    "add": "Add a farm",
+    "empty": "You have not added a farm yet. Add one to start recording your crops."
+  },
+  "farmForm": {
+    "addTitle": "Add a farm",
+    "editTitle": "Edit farm",
+    "name": "Farm name",
+    "namePlaceholder": "e.g. Field near the well",
+    "area": "Area",
+    "areaUnit": "Unit",
+    "location": "Where is the farm?",
+    "gpsAdd": "Add GPS location",
+    "gpsUpdate": "Update GPS location",
+    "gpsRemove": "Remove",
+    "gpsSaved": "GPS saved: {{lat}}, {{lng}}",
+    "gpsNeedsConsent": "To save the GPS location, allow location access in your permissions.",
+    "gpsDenied": "Location permission was not given. You can still save the farm without GPS.",
+    "gpsFailed": "Could not get your location. Try again outdoors, or save without GPS.",
+    "details": "More details",
+    "soilType": "Soil type",
+    "irrigationType": "Irrigation",
+    "waterSource": "Water source",
+    "tenure": "Ownership"
+  },
+  "farm": {
+    "edit": "Edit",
+    "archive": "Remove farm",
+    "archiveTitle": "Remove this farm?",
+    "archiveBody": "It will no longer appear in your list. Its history is kept.",
+    "gps": "GPS",
+    "cycles": "Crops",
+    "noCycles": "No crops recorded on this farm yet.",
+    "startCycle": "Start a new crop",
+    "sownOn": "Sown on {{date}}",
+    "soilReports": "Soil reports",
+    "addSoilReport": "Add",
+    "noSoilReports": "No soil reports yet."
+  },
+  "cycleForm": {
+    "title": "Start a new crop",
+    "crop": "Crop",
+    "searchCrop": "Search crop",
+    "variety": "Variety",
+    "area": "Area sown",
+    "sowingDate": "Sowing date",
+    "harvestDate": "Expected harvest date",
+    "stage": "Current stage",
+    "irrigation": "Irrigation method"
+  },
+  "cycle": {
+    "timeline": "What was done",
+    "noActivities": "Nothing recorded yet. Log your first activity.",
+    "logActivity": "Log an activity",
+    "close": "Crop finished – close it"
+  },
+  "activityForm": {
+    "title": "Log an activity",
+    "type": "What did you do?",
+    "date": "Date",
+    "notes": "Notes",
+    "notesPlaceholder": "e.g. What you applied and how much, or what you saw",
+    "photo": "Photo"
+  },
+  "closeCycle": {
+    "title": "Close this crop",
+    "subtitle": "After closing, no more activities can be added.",
+    "yield": "Yield",
+    "yieldUnit": "Yield unit",
+    "cost": "Total cost (₹)",
+    "revenue": "Total income (₹)",
+    "confirm": "Close crop"
+  },
+  "soilReport": {
+    "title": "Add soil report",
+    "subtitle": "Take a clear photo of your soil test report.",
+    "photo": "Report photo",
+    "date": "Report date",
+    "notes": "Notes"
+  },
+  "enums": {
+    "areaUnit": {
+      "ACRE": "Acre",
+      "HECTARE": "Hectare",
+      "GUNTHA": "Guntha",
+      "BIGHA": "Bigha"
+    },
+    "soilType": {
+      "BLACK": "Black",
+      "RED": "Red",
+      "ALLUVIAL": "Alluvial",
+      "LATERITE": "Laterite",
+      "SANDY": "Sandy",
+      "CLAY": "Clay",
+      "LOAMY": "Loamy",
+      "OTHER": "Other"
+    },
+    "irrigation": {
+      "DRIP": "Drip",
+      "SPRINKLER": "Sprinkler",
+      "FLOOD": "Flood",
+      "FURROW": "Furrow",
+      "RAINFED": "Rain-fed",
+      "OTHER": "Other"
+    },
+    "waterSource": {
+      "WELL": "Well",
+      "BOREWELL": "Borewell",
+      "CANAL": "Canal",
+      "RIVER": "River",
+      "POND": "Pond",
+      "RAINWATER": "Rainwater",
+      "OTHER": "Other"
+    },
+    "tenure": {
+      "OWNED": "Own land",
+      "LEASED": "Leased",
+      "SHARECROPPED": "Sharecropping",
+      "OTHER": "Other"
+    },
+    "stage": {
+      "LAND_PREPARATION": "Land preparation",
+      "SOWING": "Sowing",
+      "GERMINATION": "Germination",
+      "VEGETATIVE": "Growing",
+      "FLOWERING": "Flowering",
+      "FRUITING": "Fruiting",
+      "MATURITY": "Maturity",
+      "HARVESTED": "Harvested"
+    },
+    "activityType": {
+      "IRRIGATION": "Irrigation",
+      "FERTILIZER": "Fertilizer",
+      "CROP_PROTECTION": "Crop protection spray",
+      "OBSERVATION": "Observation",
+      "HARVEST": "Harvest"
+    },
+    "yieldUnit": {
+      "KG": "kg",
+      "QUINTAL": "Quintal",
+      "TONNE": "Tonne"
+    },
+    "cycleStatus": {
+      "ACTIVE": "Growing",
+      "CLOSED": "Closed"
+    }
+  },
+  "expertHome": {
+    "titleNamed": "Namaste, {{name}}",
+    "adminMessage": "Message from the AgriXpert team",
+    "profile": "Your profile",
+    "profileDone": "Saved. Tap to view or edit.",
+    "profileTodo": "Add your qualifications, specializations and languages",
+    "documents": "Verification documents",
+    "documentsTodo": "Add your government ID and education certificate",
+    "documentsDone": "{{count}} uploaded",
+    "submit": "Submit for verification",
+    "submitHint": "Complete your profile and add the required documents to submit."
+  },
+  "expertStatus": {
+    "DRAFT": {
+      "title": "Not submitted yet",
+      "body": "Complete the steps below, then submit for verification."
+    },
+    "PENDING": {
+      "title": "Submitted",
+      "body": "Our team will review your documents. This usually takes a few working days."
+    },
+    "UNDER_REVIEW": {
+      "title": "Under review",
+      "body": "Our team is checking your documents."
+    },
+    "NEEDS_MORE_DOCUMENTS": {
+      "title": "More documents needed",
+      "body": "Read the message below, add what is asked and submit again."
+    },
+    "VERIFIED": {
+      "title": "AgriXpert Verified Expert",
+      "body": "Farmers can now find you. Consultation requests will appear here."
+    },
+    "REJECTED": {
+      "title": "Not approved",
+      "body": "Your application was not approved. Contact support if you have questions."
+    },
+    "SUSPENDED": {
+      "title": "Account suspended",
+      "body": "Farmers cannot find you at the moment. Contact support."
+    }
+  },
+  "expertProfile": {
+    "title": "Your expert profile",
+    "subtitle": "Farmers see this once you are verified. Your mobile number and email are never shown.",
+    "locked": "Your profile cannot be changed while it is being verified.",
+    "photo": "Profile photo",
+    "years": "Years of experience",
+    "organization": "Organization (university, KVK, company)",
+    "bio": "About you",
+    "bioPlaceholder": "Your work with farmers, crops and problems you know well",
+    "languages": "Languages you can advise in",
+    "specializations": "Specializations",
+    "crops": "Crops you know well",
+    "qualifications": "Qualifications",
+    "degree": "Degree or diploma",
+    "degreePlaceholder": "e.g. M.Sc. Agriculture (Plant Pathology)",
+    "institution": "University or institute",
+    "year": "Year completed",
+    "addQualification": "Add another qualification",
+    "removeQualification": "Remove this qualification",
+    "requiredHint": "Name, experience, location, about you, at least one language, one specialization and one qualification are needed."
+  },
+  "expertDocuments": {
+    "title": "Verification documents",
+    "subtitle": "Take a clear photo of each document. Make sure all text is readable.",
+    "required": "Required",
+    "uploadedOn": "Uploaded {{date}}",
+    "checked": "Verified",
+    "remove": "Remove",
+    "removeTitle": "Remove this document?",
+    "privacy": "Documents are stored privately and seen only by the AgriXpert verification team.",
+    "types": {
+      "GOVERNMENT_ID": "Government ID (Aadhaar, PAN, voter ID)",
+      "EDUCATION": "Degree or diploma certificate",
+      "PROFESSIONAL_CERTIFICATE": "Experience or professional certificate",
+      "ORGANIZATION_AFFILIATION": "Organization ID or letter"
+    }
+  }
+}

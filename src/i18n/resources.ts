@@ -1,0 +1,27 @@
+import en from './locales/en.json';
+import hi from './locales/hi.json';
+
+/**
+ * UI strings for the app. English is the source of truth for keys; scripts/check-i18n-keys.ts
+ * fails CI if another language is missing a key.
+ * To add Marathi: create locales/mr.json, add it below and to SUPPORTED_LANGUAGES.
+ * New API error codes from agrixpert-api need an errors.<CODE> entry in every locale.
+ */
+export const resources = {
+  en: { translation: en },
+  hi: { translation: hi },
+} as const;
+
+export const SUPPORTED_LANGUAGES = [
+  { code: 'en', nativeName: 'English' },
+  { code: 'hi', nativeName: 'हिन्दी' },
+] as const;
+
+export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code'];
+
+export const DEFAULT_LANGUAGE: LanguageCode = 'en';
+
+/** API error codes (problem+json "code") map to errors.<CODE>; unknown codes fall back to errors.GENERIC. */
+export function errorKey(code: string | undefined): string {
+  return code && code in en.errors ? `errors.${code}` : 'errors.GENERIC';
+}
