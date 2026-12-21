@@ -7,11 +7,12 @@
     "loading": "Loading…",
     "optional": "Optional",
     "logout": "Log out",
+    "changeLanguage": "Change language",
     "cancel": "Cancel"
   },
   "language": {
     "title": "Choose your language",
-    "subtitle": "You can change this later in settings"
+    "subtitle": "You can change this later"
   },
   "login": {
     "title": "Enter your mobile number",

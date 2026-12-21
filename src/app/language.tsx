@@ -7,7 +7,7 @@ import { call } from '@/lib/api';
 import i18n from '@/lib/i18n';
 import { useSession } from '@/lib/session';
 
-/** First launch: pick English or Hindi. Each option is labelled in its own script. */
+/** First launch, or later from a home screen: pick English, Hindi or Marathi. Each option is labelled in its own script. */
 export default function LanguageScreen() {
   const { t } = useTranslation();
   const { setLanguage, accessToken } = useSession();
@@ -18,7 +18,9 @@ export default function LanguageScreen() {
     if (accessToken) {
       call((c) => c.PATCH('/api/v1/me', { body: { language: code } })).catch(() => undefined);
     }
-    router.replace('/');
+    // Opened from a home screen: go back to it. On first launch: continue onboarding.
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
   }
 
   return (
