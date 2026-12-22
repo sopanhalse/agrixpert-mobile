@@ -4,15 +4,18 @@ import { useTranslation } from 'react-i18next';
 import { HelperText, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { LogoutButton } from '@/components/LogoutButton';
 import { call } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
+import { isValidEmail } from '@/lib/validation';
 import { useSetMe } from '@/lib/useMe';
 
 const REQUIRED = ['name', 'state', 'district', 'taluka', 'village'] as const;
 type Field = (typeof REQUIRED)[number] | 'email' | 'experience';
 
 /**
- * Farmer registration, mandatory fields only plus two optional ones (spec 3.1). Free text for now;
+ * Farmer registration, mandatory fields only plus two optional ones (spec 3.1). Main crops and farm
+ * size are collected later, with the farmer's farms. Free text for now;
  * state/district pickers from master data arrive with M1.
  */
 export default function FarmerProfileScreen() {
@@ -29,7 +32,8 @@ export default function FarmerProfileScreen() {
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const complete = REQUIRED.every((f) => form[f].trim().length > 0);
+  const emailOk = isValidEmail(form.email);
+  const complete = emailOk && REQUIRED.every((f) => form[f].trim().length > 0);
 
   async function save() {
     setBusy(true);
@@ -38,12 +42,12 @@ export default function FarmerProfileScreen() {
       const me = await call((c) =>
         c.PUT('/api/v1/me/farmer-profile', {
           body: {
-            name: form.name,
-            state: form.state,
-            district: form.district,
-            taluka: form.taluka,
-            village: form.village,
-            email: form.email || undefined,
+            name: form.name.trim(),
+            state: form.state.trim(),
+            district: form.district.trim(),
+            taluka: form.taluka.trim(),
+            village: form.village.trim(),
+            email: form.email.trim() || undefined,
             experienceYears: form.experience ? Number(form.experience) : undefined,
           },
         }),
@@ -71,10 +75,14 @@ export default function FarmerProfileScreen() {
   return (
     <Screen
       title={t('farmerProfile.title')}
+      subtitle={t('farmerProfile.subtitle')}
       footer={
-        <BigButton onPress={save} disabled={!complete || busy} loading={busy}>
-          {t('common.save')}
-        </BigButton>
+        <>
+          <BigButton onPress={save} disabled={!complete || busy} loading={busy}>
+            {t('common.register')}
+          </BigButton>
+          <LogoutButton label={t('common.backToLogin')} />
+        </>
       }
     >
       {input('name', t('farmerProfile.name'), { autoComplete: 'name' })}
@@ -85,7 +93,9 @@ export default function FarmerProfileScreen() {
       {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, {
         keyboardType: 'email-address',
         autoCapitalize: 'none',
+        error: !emailOk,
       })}
+      {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
       {input('experience', `${t('farmerProfile.experience')} (${t('common.optional')})`, {
         keyboardType: 'number-pad',
         maxLength: 2,

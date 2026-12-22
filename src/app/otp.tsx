@@ -5,6 +5,7 @@ import { Button, HelperText, TextInput } from 'react-native-paper';
 import { useQueryClient } from '@tanstack/react-query';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import type { AppRole } from '@/components/RoleSelect';
 import { api, unwrap } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { useSession } from '@/lib/session';
@@ -14,7 +15,7 @@ import * as Device from 'expo-device';
 export default function OtpScreen() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const { mobile, resendAfter } = useLocalSearchParams<{ mobile: string; resendAfter?: string }>();
+  const { mobile, role, resendAfter } = useLocalSearchParams<{ mobile: string; role: AppRole; resendAfter?: string }>();
   const { setTokens, language } = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -34,11 +35,12 @@ export default function OtpScreen() {
       const deviceId = await getDeviceId();
       const tokens = unwrap(
         await api.POST('/api/v1/auth/otp/verify', {
-          body: { mobile, code, deviceId, deviceName: Device.modelName ?? undefined, language: language ?? 'en' },
+          body: { mobile, code, role, deviceId, deviceName: Device.modelName ?? undefined, language: language ?? 'en' },
         }),
       );
+      // Drop anything cached from an earlier login, which may be the other role or another person.
+      queryClient.clear();
       await setTokens(tokens);
-      await queryClient.invalidateQueries();
       router.replace('/');
     } catch (e) {
       setError(errorMessage(t, e));

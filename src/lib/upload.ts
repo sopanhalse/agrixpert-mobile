@@ -1,5 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { File } from 'expo-file-system';
+import { fetch } from 'expo/fetch';
 import { call, type Schemas } from './api';
 
 type Purpose = Schemas['PresignRequest']['purpose'];
@@ -8,6 +10,9 @@ export interface LocalPhoto {
   uri: string;
   width: number;
 }
+
+/** The compressed photo could not be read back from the phone's storage. */
+export class PhotoUnreadableError extends Error {}
 
 /** Longest edge after compression; enough for an expert to see leaf spots, small enough for 2G/3G. */
 const MAX_EDGE = 1600;
@@ -46,22 +51,34 @@ async function compress(photo: LocalPhoto): Promise<string> {
  * rural connections drop often; a failed attempt leaves only an unused PENDING upload behind.
  */
 export async function uploadPhoto(photo: LocalPhoto, purpose: Purpose): Promise<string> {
-  const uri = await compress(photo);
-  const blob = await (await fetch(uri)).blob();
+  // Read the bytes directly and check they are a JPEG. fetch() on a local file once returned the text
+  // "File not found", which was uploaded and rejected by the API as "not a photo".
+  const file = new File(await compress(photo));
+  const bytes = file.exists ? await file.bytes() : new Uint8Array();
+  if (!isJpeg(bytes)) throw new PhotoUnreadableError(file.uri);
+  const size = bytes.byteLength;
   return withRetry(async () => {
     const presign = await call((c) =>
       c.POST('/api/v1/uploads/presign', {
-        body: { purpose, contentType: 'image/jpeg', sizeBytes: blob.size },
+        body: { purpose, contentType: 'image/jpeg', sizeBytes: size },
       }),
     );
-    const put = await fetch(presign.uploadUrl, {
+    const put = await fetch(String(presign.uploadUrl), {
       method: presign.method,
       headers: presign.headers,
-      body: blob,
+      body: bytes,
+    }).catch((e: unknown) => {
+      // The request itself failed, so the connection did. The app treats TypeError as "no network".
+      throw new TypeError(e instanceof Error ? e.message : String(e));
     });
     if (!put.ok) throw new TypeError(`Upload failed with ${put.status}`);
     return presign.uploadId;
   });
+}
+
+/** JPEG files start with the bytes FF D8 FF. */
+function isJpeg(bytes: Uint8Array): boolean {
+  return bytes.byteLength > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
 }
 
 async function withRetry<T>(task: () => Promise<T>): Promise<T> {
