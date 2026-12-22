@@ -1,7 +1,11 @@
-import { Stack } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
+import { useMe } from '@/lib/useMe';
 
 /** Farmer screens. Inner screens get a back arrow; each screen shows its own large title. */
 export default function FarmerLayout() {
+  const me = useMe();
+  // Someone logged in with the other role belongs on their own home.
+  if (me.data?.role && me.data.role !== 'FARMER') return <Redirect href="/" />;
   return (
     <Stack
       screenOptions={{

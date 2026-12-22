@@ -42,12 +42,13 @@ export const EXPERT_LANGUAGES = [
   { code: 'or', name: 'ଓଡ଼ିଆ' },
 ] as const;
 
-export function useMyExpert() {
+/** The signed-in expert. Pass false while acting as a farmer: the API refuses it for that role. */
+export function useMyExpert(enabled = true) {
   const loggedIn = !!useSession((s) => s.accessToken);
   return useQuery({
     queryKey: expertKeys.me,
     queryFn: () => call((c) => c.GET('/api/v1/experts/me')),
-    enabled: loggedIn,
+    enabled: loggedIn && enabled,
   });
 }
 

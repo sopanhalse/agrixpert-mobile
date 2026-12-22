@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { HelperText, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { LogoutButton } from '@/components/LogoutButton';
 import { call } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { useSetMe } from '@/lib/useMe';
@@ -12,7 +13,8 @@ const REQUIRED = ['name', 'state', 'district', 'taluka', 'village'] as const;
 type Field = (typeof REQUIRED)[number] | 'email' | 'experience';
 
 /**
- * Farmer registration, mandatory fields only plus two optional ones (spec 3.1). Free text for now;
+ * Farmer registration, mandatory fields only plus two optional ones (spec 3.1). Main crops and farm
+ * size are collected later, with the farmer's farms. Free text for now;
  * state/district pickers from master data arrive with M1.
  */
 export default function FarmerProfileScreen() {
@@ -71,10 +73,14 @@ export default function FarmerProfileScreen() {
   return (
     <Screen
       title={t('farmerProfile.title')}
+      subtitle={t('farmerProfile.subtitle')}
       footer={
-        <BigButton onPress={save} disabled={!complete || busy} loading={busy}>
-          {t('common.save')}
-        </BigButton>
+        <>
+          <BigButton onPress={save} disabled={!complete || busy} loading={busy}>
+            {t('common.register')}
+          </BigButton>
+          <LogoutButton label={t('common.backToLogin')} />
+        </>
       }
     >
       {input('name', t('farmerProfile.name'), { autoComplete: 'name' })}

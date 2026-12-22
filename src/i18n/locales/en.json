@@ -8,15 +8,17 @@
     "optional": "Optional",
     "logout": "Log out",
     "changeLanguage": "Change language",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "register": "Register",
+    "backToLogin": "Back to login"
   },
   "language": {
     "title": "Choose your language",
     "subtitle": "You can change this later"
   },
   "login": {
-    "title": "Enter your mobile number",
-    "subtitle": "We will send a 6-digit code by SMS",
+    "title": "Log in or register",
+    "subtitle": "We will send a 6-digit code by SMS to your mobile number",
     "mobileLabel": "Mobile number",
     "sendCode": "Send code"
   },
@@ -31,13 +33,12 @@
   "role": {
     "title": "How will you use AgriXpert?",
     "farmer": "I am a farmer",
-    "farmerHint": "Get advice from verified experts for your crops",
     "expert": "I am an agriculture expert",
-    "expertHint": "Help farmers after your documents are verified",
-    "fixedNote": "This cannot be changed later"
+    "bothNote": "You can use the same number as a farmer and as an expert."
   },
   "farmerProfile": {
-    "title": "Tell us about yourself",
+    "title": "Farmer registration",
+    "subtitle": "You only need to do this once",
     "name": "Full name",
     "state": "State",
     "district": "District",
@@ -93,7 +94,8 @@
     "SUBMISSION_INCOMPLETE": "Complete your profile and add the required documents first.",
     "SPECIALIZATION_NOT_FOUND": "Choose specializations from the list.",
     "DOCUMENT_NOT_FOUND": "This document was not found.",
-    "EXPERT_NOT_FOUND": "This expert was not found."
+    "EXPERT_NOT_FOUND": "This expert was not found.",
+    "ROLE_NOT_ALLOWED": "This number cannot be used in this app. Use another number."
   },
   "photo": {
     "camera": "Take photo",
@@ -290,6 +292,10 @@
       "title": "Account suspended",
       "body": "Farmers cannot find you at the moment. Contact support."
     }
+  },
+  "expertRegistration": {
+    "title": "Expert registration",
+    "subtitle": "You only need to do this once. After this, add your documents for verification."
   },
   "expertProfile": {
     "title": "Your expert profile",
