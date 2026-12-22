@@ -101,7 +101,8 @@
     "camera": "Take photo",
     "gallery": "Choose from gallery",
     "remove": "Remove photo",
-    "uploading": "Uploading photo…"
+    "uploading": "Uploading photo…",
+    "unreadable": "Could not read the photo. Please take it again."
   },
   "farms": {
     "title": "My farms",
