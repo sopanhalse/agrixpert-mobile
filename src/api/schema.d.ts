@@ -96,7 +96,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Choose FARMER or EXPERT once. Call /auth/refresh afterwards for a token with the role. */
+        /** For older app versions: choose FARMER or EXPERT once, then call /auth/refresh for a token with the role. Newer versions send the role to /auth/otp/verify instead. */
         post: operations["chooseRole"];
         delete?: never;
         options?: never;
@@ -871,6 +871,8 @@ export interface components {
             deviceId: string;
             deviceName?: string;
             language?: string;
+            /** @enum {string} */
+            role?: "FARMER" | "EXPERT" | "ADMIN";
         };
         OtpRequest: {
             mobile: string;

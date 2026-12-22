@@ -6,7 +6,8 @@ import { api } from '@/lib/api';
 import { persister } from '@/lib/queryClient';
 import { useSession } from '@/lib/session';
 
-export function LogoutButton() {
+/** `label` replaces "Log out", e.g. "Back to login" on the registration screens. */
+export function LogoutButton({ label }: { label?: string }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const clear = useSession((s) => s.clear);
@@ -20,5 +21,5 @@ export function LogoutButton() {
     router.replace('/');
   }
 
-  return <Button onPress={logout}>{t('common.logout')}</Button>;
+  return <Button onPress={logout}>{label ?? t('common.logout')}</Button>;
 }

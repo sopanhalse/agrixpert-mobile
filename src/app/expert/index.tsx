@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, HelperText, Icon, List, Text } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { ChangeLanguageButton } from '@/components/ChangeLanguageButton';
 import { LogoutButton } from '@/components/LogoutButton';
 import { QueryState } from '@/components/QueryState';
 import { call } from '@/lib/api';
@@ -58,6 +59,7 @@ export default function ExpertHome() {
               {t('expertHome.submit')}
             </BigButton>
           ) : null}
+          <ChangeLanguageButton />
           <LogoutButton />
         </>
       }

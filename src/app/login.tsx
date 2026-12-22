@@ -1,27 +1,34 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { HelperText, TextInput } from 'react-native-paper';
+import { HelperText, Text, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { RoleSelect, type AppRole } from '@/components/RoleSelect';
 import { api, unwrap } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { getDeviceId } from '@/lib/storage';
 
+/**
+ * Login and registration start here (spec 3.1): choose farmer or expert, then enter the number. The
+ * same number can be used for both; each login opens one of them.
+ */
 export default function LoginScreen() {
   const { t } = useTranslation();
+  const [role, setRole] = useState<AppRole | null>(null);
   const [mobile, setMobile] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const valid = /^[6-9]\d{9}$/.test(mobile);
+  const valid = role !== null && /^[6-9]\d{9}$/.test(mobile);
 
   async function sendCode() {
+    if (!role) return;
     setBusy(true);
     setError(null);
     try {
       const deviceId = await getDeviceId();
       const sent = unwrap(await api.POST('/api/v1/auth/otp/request', { body: { mobile, deviceId } }));
-      router.push({ pathname: '/otp', params: { mobile, resendAfter: String(sent.resendAfterSeconds) } });
+      router.push({ pathname: '/otp', params: { mobile, role, resendAfter: String(sent.resendAfterSeconds) } });
     } catch (e) {
       setError(errorMessage(t, e));
     } finally {
@@ -39,6 +46,9 @@ export default function LoginScreen() {
         </BigButton>
       }
     >
+      <Text variant="titleMedium">{t('role.title')}</Text>
+      <RoleSelect value={role} onChange={setRole} />
+      <Text variant="bodyMedium">{t('role.bothNote')}</Text>
       <TextInput
         mode="outlined"
         label={t('login.mobileLabel')}
@@ -49,7 +59,6 @@ export default function LoginScreen() {
         maxLength={10}
         left={<TextInput.Affix text="+91" />}
         style={{ fontSize: 22 }}
-        autoFocus
       />
       {error ? <HelperText type="error">{error}</HelperText> : null}
     </Screen>

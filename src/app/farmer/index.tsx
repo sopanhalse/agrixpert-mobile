@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, Text } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { ChangeLanguageButton } from '@/components/ChangeLanguageButton';
 import { LogoutButton } from '@/components/LogoutButton';
 import { QueryState } from '@/components/QueryState';
 import { useFarms } from '@/lib/farmData';
@@ -22,6 +23,7 @@ export default function FarmerHome() {
           <BigButton icon="plus" onPress={() => router.push('/farmer/farm-form')}>
             {t('farms.add')}
           </BigButton>
+          <ChangeLanguageButton />
           <LogoutButton />
         </>
       }

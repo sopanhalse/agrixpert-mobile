@@ -1,6 +1,6 @@
 # agrixpert-mobile — working rules
 
-Expo app for AgriXpert (Farmer and Expert roles, English and Hindi). Spec and decisions:
+Expo app for AgriXpert (Farmer and Expert roles; English, Hindi and Marathi). Spec and decisions:
 agrixpert-docs. Backend: agrixpert-api. Read [AGENTS.md](AGENTS.md) for Expo specifics.
 
 ## Expo SDK 58
@@ -19,7 +19,7 @@ Routes live in `src/app/`.
 
 ## Rules
 
-- Every user-facing string goes through i18n: `src/i18n/locales/en.json` and `hi.json`.
+- Every user-facing string goes through i18n: `src/i18n/locales/` (`en.json`, `hi.json`, `mr.json`).
   `pnpm test` fails if a key is missing in any language. API error codes map to `errors.<CODE>`.
 - Usability for low-literacy users (spec section 6): large tap targets (`BigButton`), icons,
   minimal typing, simple words.
