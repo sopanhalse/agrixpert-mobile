@@ -11,6 +11,7 @@ import { PhotoField } from '@/components/PhotoField';
 import { QueryState } from '@/components/QueryState';
 import { call } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
+import { isValidEmail, isValidYear } from '@/lib/validation';
 import {
   EXPERT_LANGUAGES,
   useLocalName,
@@ -89,7 +90,11 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
 
   const years = Number(text.years);
   const filledQualifications = qualifications.filter((q) => q.degree.trim() && q.institution.trim());
+  const emailOk = isValidEmail(text.email);
+  const yearsOk = qualifications.every((q) => isValidYear(q.year));
   const complete =
+    emailOk &&
+    yearsOk &&
     !!text.name.trim() &&
     text.years.trim() !== '' &&
     Number.isInteger(years) &&
@@ -194,12 +199,13 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
             }}
           />
         ) : null}
-        {input('name', t('farmerProfile.name'), { autoComplete: 'name' })}
-        {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, { keyboardType: 'email-address', autoCapitalize: 'none' })}
+        {input('name', t('farmerProfile.name'), { autoComplete: 'name', maxLength: 120 })}
+        {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, { keyboardType: 'email-address', autoCapitalize: 'none', error: !emailOk })}
+        {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
         {input('years', t('expertProfile.years'), { keyboardType: 'number-pad', maxLength: 2 })}
-        {input('organization', `${t('expertProfile.organization')} (${t('common.optional')})`)}
-        {input('state', t('farmerProfile.state'))}
-        {input('district', t('farmerProfile.district'))}
+        {input('organization', `${t('expertProfile.organization')} (${t('common.optional')})`, { maxLength: 160 })}
+        {input('state', t('farmerProfile.state'), { maxLength: 100 })}
+        {input('district', t('farmerProfile.district'), { maxLength: 100 })}
         {input('bio', t('expertProfile.bio'), { multiline: true, maxLength: 1000, placeholder: t('expertProfile.bioPlaceholder') })}
 
         <View pointerEvents={editable ? 'auto' : 'none'} style={styles.gap}>
@@ -237,6 +243,7 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
                 label={t('expertProfile.degree')}
                 placeholder={t('expertProfile.degreePlaceholder')}
                 value={q.degree}
+                maxLength={160}
                 editable={editable}
                 onChangeText={(v) => setQualifications((all) => all.map((x, j) => (j === i ? { ...x, degree: v } : x)))}
               />
@@ -244,6 +251,7 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
                 mode="outlined"
                 label={t('expertProfile.institution')}
                 value={q.institution}
+                maxLength={200}
                 editable={editable}
                 onChangeText={(v) => setQualifications((all) => all.map((x, j) => (j === i ? { ...x, institution: v } : x)))}
               />
@@ -256,6 +264,7 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
                   editable={editable}
                   keyboardType="number-pad"
                   maxLength={4}
+                  error={!isValidYear(q.year)}
                   onChangeText={(v) => setQualifications((all) => all.map((x, j) => (j === i ? { ...x, year: v.replace(/\D/g, '') } : x)))}
                 />
                 {editable && qualifications.length > 1 ? (
@@ -266,6 +275,7 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
                   />
                 ) : null}
               </View>
+              {!isValidYear(q.year) ? <HelperText type="error">{t('expertProfile.yearInvalid')}</HelperText> : null}
             </Card.Content>
           </Card>
         ))}

@@ -7,6 +7,7 @@ import { BigButton } from '@/components/BigButton';
 import { LogoutButton } from '@/components/LogoutButton';
 import { call } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
+import { isValidEmail } from '@/lib/validation';
 import { useSetMe } from '@/lib/useMe';
 
 const REQUIRED = ['name', 'state', 'district', 'taluka', 'village'] as const;
@@ -31,7 +32,8 @@ export default function FarmerProfileScreen() {
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const complete = REQUIRED.every((f) => form[f].trim().length > 0);
+  const emailOk = isValidEmail(form.email);
+  const complete = emailOk && REQUIRED.every((f) => form[f].trim().length > 0);
 
   async function save() {
     setBusy(true);
@@ -40,12 +42,12 @@ export default function FarmerProfileScreen() {
       const me = await call((c) =>
         c.PUT('/api/v1/me/farmer-profile', {
           body: {
-            name: form.name,
-            state: form.state,
-            district: form.district,
-            taluka: form.taluka,
-            village: form.village,
-            email: form.email || undefined,
+            name: form.name.trim(),
+            state: form.state.trim(),
+            district: form.district.trim(),
+            taluka: form.taluka.trim(),
+            village: form.village.trim(),
+            email: form.email.trim() || undefined,
             experienceYears: form.experience ? Number(form.experience) : undefined,
           },
         }),
@@ -91,7 +93,9 @@ export default function FarmerProfileScreen() {
       {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, {
         keyboardType: 'email-address',
         autoCapitalize: 'none',
+        error: !emailOk,
       })}
+      {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
       {input('experience', `${t('farmerProfile.experience')} (${t('common.optional')})`, {
         keyboardType: 'number-pad',
         maxLength: 2,

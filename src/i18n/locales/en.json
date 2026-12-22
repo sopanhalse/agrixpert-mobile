@@ -46,7 +46,8 @@
     "village": "Village",
     "email": "Email",
     "experience": "Years of farming experience",
-    "required": "Required"
+    "required": "Required",
+    "emailInvalid": "Enter a valid email, or leave it empty."
   },
   "consent": {
     "title": "Your data and permissions",
@@ -95,7 +96,8 @@
     "SPECIALIZATION_NOT_FOUND": "Choose specializations from the list.",
     "DOCUMENT_NOT_FOUND": "This document was not found.",
     "EXPERT_NOT_FOUND": "This expert was not found.",
-    "ROLE_NOT_ALLOWED": "This number cannot be used in this app. Use another number."
+    "ROLE_NOT_ALLOWED": "This number cannot be used in this app. Use another number.",
+    "CHECK_FIELDS": "Please check: {{fields}}"
   },
   "photo": {
     "camera": "Take photo",
@@ -317,7 +319,8 @@
     "year": "Year completed",
     "addQualification": "Add another qualification",
     "removeQualification": "Remove this qualification",
-    "requiredHint": "Name, experience, location, about you, at least one language, one specialization and one qualification are needed."
+    "requiredHint": "Name, experience, location, about you, at least one language, one specialization and one qualification are needed.",
+    "yearInvalid": "Enter the year as 4 digits, for example 2015."
   },
   "expertDocuments": {
     "title": "Verification documents",
