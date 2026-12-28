@@ -30,7 +30,10 @@ export function DateField({ label, value, onChange, minimumDate, maximumDate, cl
           onChange: (e: { target: { value: string } }) => onChange(e.target.value || undefined),
           style: {
             flex: 1,
+            fontFamily: 'system-ui, sans-serif',
             fontSize: 16,
+            boxSizing: 'border-box',
+            height: 52,
             padding: 12,
             borderRadius: 4,
             border: `1px solid ${theme.colors.outline}`,

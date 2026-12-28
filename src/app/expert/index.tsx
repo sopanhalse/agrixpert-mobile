@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Card, HelperText, Icon, List, Text } from 'react-native-paper';
@@ -51,6 +51,7 @@ export default function ExpertHome() {
 
   return (
     <Screen
+      layout="page"
       title={data?.profile ? t('expertHome.titleNamed', { name: data.profile.name }) : t('home.expertTitle')}
       footer={
         <>
@@ -68,7 +69,7 @@ export default function ExpertHome() {
         {data ? (
           <>
             <Card mode="outlined">
-              <Card.Content style={styles.status}>
+              <Card.Content style={[styles.status, Platform.OS === 'web' && styles.statusWeb]}>
                 <Icon source={STATUS_ICON[data.status].icon} size={36} color={STATUS_ICON[data.status].color} />
                 <View style={styles.flex}>
                   <Text variant="titleMedium">{t(`expertStatus.${data.status}.title`)}</Text>
@@ -83,11 +84,17 @@ export default function ExpertHome() {
               ) : null}
             </Card>
 
-            <List.Section>
+            <List.Section style={Platform.OS === 'web' ? styles.stepsWeb : undefined}>
               <List.Item
                 title={t('expertHome.profile')}
                 description={data.profile ? t('expertHome.profileDone') : t('expertHome.profileTodo')}
-                left={(p) => <List.Icon {...p} icon={data.profile ? 'check-circle' : 'account-edit'} color={data.profile ? '#2E7D32' : undefined} />}
+                left={(p) => (
+                  <List.Icon
+                    {...p}
+                    icon={data.profile ? 'check-circle' : 'account-edit'}
+                    color={data.profile ? '#2E7D32' : undefined}
+                  />
+                )}
                 right={(p) => <List.Icon {...p} icon="chevron-right" />}
                 onPress={() => router.push('/expert/profile')}
               />
@@ -110,9 +117,7 @@ export default function ExpertHome() {
                 disabled={!data.profile}
               />
             </List.Section>
-            {data.editable && missing.length > 0 ? (
-              <Text variant="bodyMedium">{t('expertHome.submitHint')}</Text>
-            ) : null}
+            {data.editable && missing.length > 0 ? <Text variant="bodyMedium">{t('expertHome.submitHint')}</Text> : null}
           </>
         ) : null}
       </QueryState>
@@ -123,6 +128,15 @@ export default function ExpertHome() {
 
 const styles = StyleSheet.create({
   status: { flexDirection: 'row', gap: 12, alignItems: 'center' },
+  statusWeb: { paddingVertical: 20 },
+  stepsWeb: {
+    marginVertical: 0,
+    borderWidth: 1,
+    borderColor: '#DCE3D8',
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    overflow: 'hidden',
+  },
   flex: { flex: 1, gap: 2 },
   note: { marginTop: 12, gap: 4 },
 });

@@ -14,7 +14,7 @@
       "distribution": "internal",
       "channel": "staging",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://REPLACE-with-staging-api-url" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://agrixpert-api-1051133372183.asia-south1.run.app" }
     },
     "production": {
       "channel": "production",

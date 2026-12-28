@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Card, HelperText, IconButton, Searchbar, Text, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { Grid } from '@/components/Grid';
 import { LogoutButton } from '@/components/LogoutButton';
 import { MultiChipSelect } from '@/components/MultiChipSelect';
 import { PhotoField } from '@/components/PhotoField';
@@ -83,7 +84,11 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
     setCropIds(profile.crops.map((c) => c.id));
     setQualifications(
       profile.qualifications.length
-        ? profile.qualifications.map((q) => ({ degree: q.degree, institution: q.institution, year: q.yearCompleted ? String(q.yearCompleted) : '' }))
+        ? profile.qualifications.map((q) => ({
+            degree: q.degree,
+            institution: q.institution,
+            year: q.yearCompleted ? String(q.yearCompleted) : '',
+          }))
         : [EMPTY_QUALIFICATION],
     );
   }, [profile]);
@@ -166,21 +171,13 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
       belowHeader={!registering}
       title={registering ? t('expertRegistration.title') : t('expertProfile.title')}
       subtitle={
-        registering
-          ? t('expertRegistration.subtitle')
-          : editable
-            ? t('expertProfile.subtitle')
-            : t('expertProfile.locked')
+        registering ? t('expertRegistration.subtitle') : editable ? t('expertProfile.subtitle') : t('expertProfile.locked')
       }
       footer={
         editable ? (
           <>
             <BigButton onPress={save} disabled={!complete || busy} loading={busy}>
-              {busy && photo && !photoUploadId
-                ? t('photo.uploading')
-                : registering
-                  ? t('common.register')
-                  : t('common.save')}
+              {busy && photo && !photoUploadId ? t('photo.uploading') : registering ? t('common.register') : t('common.save')}
             </BigButton>
             {registering ? <LogoutButton label={t('common.backToLogin')} /> : null}
           </>
@@ -199,14 +196,24 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
             }}
           />
         ) : null}
-        {input('name', t('farmerProfile.name'), { autoComplete: 'name', maxLength: 120 })}
-        {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, { keyboardType: 'email-address', autoCapitalize: 'none', error: !emailOk })}
-        {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
-        {input('years', t('expertProfile.years'), { keyboardType: 'number-pad', maxLength: 2 })}
-        {input('organization', `${t('expertProfile.organization')} (${t('common.optional')})`, { maxLength: 160 })}
-        {input('state', t('farmerProfile.state'), { maxLength: 100 })}
-        {input('district', t('farmerProfile.district'), { maxLength: 100 })}
-        {input('bio', t('expertProfile.bio'), { multiline: true, maxLength: 1000, placeholder: t('expertProfile.bioPlaceholder') })}
+        <Grid>
+          {input('name', t('farmerProfile.name'), { autoComplete: 'name', maxLength: 120 })}
+          {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, {
+            keyboardType: 'email-address',
+            autoCapitalize: 'none',
+            error: !emailOk,
+          })}
+          {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
+          {input('years', t('expertProfile.years'), { keyboardType: 'number-pad', maxLength: 2 })}
+          {input('organization', `${t('expertProfile.organization')} (${t('common.optional')})`, { maxLength: 160 })}
+          {input('state', t('farmerProfile.state'), { maxLength: 100 })}
+          {input('district', t('farmerProfile.district'), { maxLength: 100 })}
+        </Grid>
+        {input('bio', t('expertProfile.bio'), {
+          multiline: true,
+          maxLength: 1000,
+          placeholder: t('expertProfile.bioPlaceholder'),
+        })}
 
         <View pointerEvents={editable ? 'auto' : 'none'} style={styles.gap}>
           <MultiChipSelect
@@ -265,7 +272,9 @@ export function ExpertProfileForm({ registering = false }: { registering?: boole
                   keyboardType="number-pad"
                   maxLength={4}
                   error={!isValidYear(q.year)}
-                  onChangeText={(v) => setQualifications((all) => all.map((x, j) => (j === i ? { ...x, year: v.replace(/\D/g, '') } : x)))}
+                  onChangeText={(v) =>
+                    setQualifications((all) => all.map((x, j) => (j === i ? { ...x, year: v.replace(/\D/g, '') } : x)))
+                  }
                 />
                 {editable && qualifications.length > 1 ? (
                   <IconButton

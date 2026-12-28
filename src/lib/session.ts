@@ -1,4 +1,6 @@
+import { Platform } from 'react-native';
 import { create } from 'zustand';
+import i18n from './i18n';
 import { storage } from './storage';
 
 interface Tokens {
@@ -30,7 +32,9 @@ export const useSession = create<SessionState>((set) => ({
       storage.get('refreshToken'),
       storage.get('language'),
     ]);
-    set({ accessToken, refreshToken, language, hydrated: true });
+    // The website starts in the browser's language, with a language menu on every page. Phones ask first.
+    const initial = language ?? (Platform.OS === 'web' ? i18n.language : null);
+    set({ accessToken, refreshToken, language: initial, hydrated: true });
   },
 
   async setTokens({ accessToken, refreshToken }) {

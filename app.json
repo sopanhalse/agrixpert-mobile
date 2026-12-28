@@ -30,6 +30,17 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
-    }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "aa1959d0-8475-45d3-8235-d73b70157470"
+      }
+    },
+    "owner": "sopanhalse"
   }
 }

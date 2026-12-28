@@ -338,5 +338,12 @@
       "PROFESSIONAL_CERTIFICATE": "Experience or professional certificate",
       "ORGANIZATION_AFFILIATION": "Organization ID or letter"
     }
+  },
+  "web": {
+    "home": "Home",
+    "back": "Back",
+    "heroTitle": "Your farm records, in one place",
+    "heroBody": "Farmers keep their farms, crops and soil reports here. Agriculture experts register here and get verified.",
+    "choosePhoto": "Choose a photo"
   }
 }

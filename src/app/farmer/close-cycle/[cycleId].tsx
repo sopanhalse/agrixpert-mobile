@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { HelperText, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { Grid } from '@/components/Grid';
 import { ChipSelect } from '@/components/ChipSelect';
 import { call, type Schemas } from '@/lib/api';
 import { YIELD_UNITS } from '@/lib/enums';
@@ -81,9 +82,17 @@ export default function CloseCycleScreen() {
       }
     >
       {numberInput(t('closeCycle.yield'), yieldText, setYieldText)}
-      <ChipSelect label={t('closeCycle.yieldUnit')} options={YIELD_UNITS} value={yieldUnit} onChange={setYieldUnit} optionLabel={(v) => t(`enums.yieldUnit.${v}`)} />
-      {numberInput(t('closeCycle.cost'), costText, setCostText)}
-      {numberInput(t('closeCycle.revenue'), revenueText, setRevenueText)}
+      <ChipSelect
+        label={t('closeCycle.yieldUnit')}
+        options={YIELD_UNITS}
+        value={yieldUnit}
+        onChange={setYieldUnit}
+        optionLabel={(v) => t(`enums.yieldUnit.${v}`)}
+      />
+      <Grid>
+        {numberInput(t('closeCycle.cost'), costText, setCostText)}
+        {numberInput(t('closeCycle.revenue'), revenueText, setRevenueText)}
+      </Grid>
       {error ? <HelperText type="error">{error}</HelperText> : null}
     </Screen>
   );

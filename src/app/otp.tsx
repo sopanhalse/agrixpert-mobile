@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Button, HelperText, TextInput } from 'react-native-paper';
@@ -74,6 +75,7 @@ export default function OtpScreen() {
 
   return (
     <Screen
+      layout="auth"
       title={t('otp.title')}
       subtitle={t('otp.subtitle', { mobile: `+91 ${mobile}` })}
       footer={
@@ -96,6 +98,7 @@ export default function OtpScreen() {
         autoComplete="sms-otp"
         textContentType="oneTimeCode"
         maxLength={6}
+        onSubmitEditing={Platform.OS === 'web' && code.length === 6 && !busy ? verify : undefined}
         style={{ fontSize: 28, letterSpacing: 12, textAlign: 'center' }}
         autoFocus
       />
