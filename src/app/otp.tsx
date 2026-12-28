@@ -6,7 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
 import type { AppRole } from '@/components/RoleSelect';
-import { api, unwrap } from '@/lib/api';
+import { api, ApiError, unwrap } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { useSession } from '@/lib/session';
 import { getDeviceId } from '@/lib/storage';
@@ -19,6 +19,9 @@ export default function OtpScreen() {
   const { setTokens, language } = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  /** The current code can no longer work, so asking for a new one is the only way forward. */
+  const [needsNewCode, setNeedsNewCode] = useState(false);
   const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState(Number(resendAfter ?? 30));
 
@@ -31,6 +34,7 @@ export default function OtpScreen() {
   async function verify() {
     setBusy(true);
     setError(null);
+    setNotice(null);
     try {
       const deviceId = await getDeviceId();
       const tokens = unwrap(
@@ -45,6 +49,9 @@ export default function OtpScreen() {
     } catch (e) {
       setError(errorMessage(t, e));
       setCode('');
+      if (e instanceof ApiError && ['OTP_EXPIRED', 'OTP_TOO_MANY_ATTEMPTS'].includes(e.problem.code)) {
+        setNeedsNewCode(true);
+      }
     } finally {
       setBusy(false);
     }
@@ -52,10 +59,14 @@ export default function OtpScreen() {
 
   async function resend() {
     setError(null);
+    setNotice(null);
     try {
       const deviceId = await getDeviceId();
       const sent = unwrap(await api.POST('/api/v1/auth/otp/request', { body: { mobile, deviceId } }));
       setWait(sent.resendAfterSeconds);
+      setCode('');
+      setNeedsNewCode(false);
+      setNotice(t('otp.resent', { minutes: Math.round(sent.expiresInSeconds / 60) }));
     } catch (e) {
       setError(errorMessage(t, e));
     }
@@ -70,7 +81,7 @@ export default function OtpScreen() {
           <BigButton onPress={verify} disabled={code.length !== 6 || busy} loading={busy}>
             {t('otp.verify')}
           </BigButton>
-          <Button onPress={resend} disabled={wait > 0}>
+          <Button mode={needsNewCode ? 'contained' : 'text'} onPress={resend} disabled={wait > 0}>
             {wait > 0 ? t('otp.resendIn', { seconds: wait }) : t('otp.resend')}
           </Button>
           <Button onPress={() => router.back()}>{t('otp.changeNumber')}</Button>
@@ -89,6 +100,7 @@ export default function OtpScreen() {
         autoFocus
       />
       {error ? <HelperText type="error">{error}</HelperText> : null}
+      {notice ? <HelperText type="info">{notice}</HelperText> : null}
     </Screen>
   );
 }

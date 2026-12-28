@@ -28,7 +28,8 @@
     "verify": "Verify",
     "resendIn": "Resend code in {{seconds}} s",
     "resend": "Resend code",
-    "changeNumber": "Change number"
+    "changeNumber": "Change number",
+    "resent": "New code requested. It works for {{minutes}} minutes."
   },
   "role": {
     "title": "How will you use AgriXpert?",
