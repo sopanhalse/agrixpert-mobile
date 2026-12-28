@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { Redirect, Stack } from 'expo-router';
 import { useMe } from '@/lib/useMe';
 
@@ -9,6 +10,8 @@ export default function ExpertLayout() {
   return (
     <Stack
       screenOptions={{
+        // The website has its own top bar and back link.
+        headerShown: Platform.OS !== 'web',
         headerTitle: '',
         headerShadowVisible: false,
         headerStyle: { backgroundColor: '#FAFAF5' },

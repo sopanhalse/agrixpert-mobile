@@ -11,6 +11,16 @@ const baseClient = createApiClient({
   language: () => useSession.getState().language ?? 'en',
 });
 
+/** Work without a login. The server refuses any request carrying an expired token, even to these. */
+const PUBLIC_PATHS = ['/api/v1/auth/otp/request', '/api/v1/auth/otp/verify', '/api/v1/auth/refresh'];
+
+baseClient.use({
+  onRequest({ schemaPath, request }) {
+    if (PUBLIC_PATHS.includes(schemaPath)) request.headers.delete('Authorization');
+    return request;
+  },
+});
+
 let refreshing: Promise<boolean> | null = null;
 
 /**

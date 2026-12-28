@@ -41,7 +41,13 @@ export default function ConsentsScreen() {
           }),
         );
       }
-      await queryClient.invalidateQueries({ queryKey: ['consents'] });
+      // Load the saved choices before leaving. Invalidating is not enough: no open screen uses this
+      // query, so the start screen would read the old empty list and send the user back here.
+      await queryClient.fetchQuery({
+        queryKey: ['consents'],
+        queryFn: () => call((c) => c.GET('/api/v1/consents')),
+        staleTime: 0,
+      });
       router.replace('/');
     } catch (e) {
       setError(errorMessage(t, e));

@@ -1,8 +1,9 @@
 import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import { File } from 'expo-file-system';
 import { fetch } from 'expo/fetch';
+import { Platform } from 'react-native';
 import { call, type Schemas } from './api';
+import { readFileBytes } from './readFile';
 
 type Purpose = Schemas['PresignRequest']['purpose'];
 
@@ -21,11 +22,14 @@ const ATTEMPTS = 3;
 
 /** Opens the camera or the gallery. Returns null if the user cancels or denies permission. */
 export async function pickPhoto(source: 'camera' | 'gallery'): Promise<LocalPhoto | null> {
-  const permission =
-    source === 'camera'
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) return null;
+  // Browsers have no permission step, and only open the picker directly from the button press.
+  if (Platform.OS !== 'web') {
+    const permission =
+      source === 'camera'
+        ? await ImagePicker.requestCameraPermissionsAsync()
+        : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) return null;
+  }
   const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, exif: false };
   const result =
     source === 'camera'
@@ -53,9 +57,9 @@ async function compress(photo: LocalPhoto): Promise<string> {
 export async function uploadPhoto(photo: LocalPhoto, purpose: Purpose): Promise<string> {
   // Read the bytes directly and check they are a JPEG. fetch() on a local file once returned the text
   // "File not found", which was uploaded and rejected by the API as "not a photo".
-  const file = new File(await compress(photo));
-  const bytes = file.exists ? await file.bytes() : new Uint8Array();
-  if (!isJpeg(bytes)) throw new PhotoUnreadableError(file.uri);
+  const uri = await compress(photo);
+  const bytes = await readFileBytes(uri);
+  if (!isJpeg(bytes)) throw new PhotoUnreadableError(uri);
   const size = bytes.byteLength;
   return withRetry(async () => {
     const presign = await call((c) =>

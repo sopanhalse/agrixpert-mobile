@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { HelperText, Searchbar, Text, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { Grid } from '@/components/Grid';
 import { ChipSelect } from '@/components/ChipSelect';
 import { DateField } from '@/components/DateField';
 import { QueryState } from '@/components/QueryState';
@@ -108,7 +109,12 @@ export default function NewCycleScreen() {
           }}
         />
       </QueryState>
-      <TextInput mode="outlined" label={`${t('cycleForm.variety')} (${t('common.optional')})`} value={variety} onChangeText={setVariety} />
+      <TextInput
+        mode="outlined"
+        label={`${t('cycleForm.variety')} (${t('common.optional')})`}
+        value={variety}
+        onChangeText={setVariety}
+      />
       <View style={styles.gap}>
         <TextInput
           mode="outlined"
@@ -118,17 +124,31 @@ export default function NewCycleScreen() {
           keyboardType="decimal-pad"
           maxLength={8}
         />
-        <ChipSelect label={t('farmForm.areaUnit')} options={AREA_UNITS} value={areaUnit} onChange={setAreaUnit} optionLabel={(v) => t(`enums.areaUnit.${v}`)} />
+        <ChipSelect
+          label={t('farmForm.areaUnit')}
+          options={AREA_UNITS}
+          value={areaUnit}
+          onChange={setAreaUnit}
+          optionLabel={(v) => t(`enums.areaUnit.${v}`)}
+        />
       </View>
-      <DateField label={t('cycleForm.sowingDate')} value={sowingDate} onChange={setSowingDate} maximumDate={maxSowingDate()} />
-      <DateField
-        label={`${t('cycleForm.harvestDate')} (${t('common.optional')})`}
-        value={harvestDate}
-        onChange={setHarvestDate}
-        minimumDate={sowingDate}
-        clearable
+      <Grid>
+        <DateField label={t('cycleForm.sowingDate')} value={sowingDate} onChange={setSowingDate} maximumDate={maxSowingDate()} />
+        <DateField
+          label={`${t('cycleForm.harvestDate')} (${t('common.optional')})`}
+          value={harvestDate}
+          onChange={setHarvestDate}
+          minimumDate={sowingDate}
+          clearable
+        />
+      </Grid>
+      <ChipSelect
+        label={t('cycleForm.stage')}
+        options={STAGES}
+        value={stage}
+        onChange={setStage}
+        optionLabel={(v) => t(`enums.stage.${v}`)}
       />
-      <ChipSelect label={t('cycleForm.stage')} options={STAGES} value={stage} onChange={setStage} optionLabel={(v) => t(`enums.stage.${v}`)} />
       <ChipSelect
         label={`${t('cycleForm.irrigation')} (${t('common.optional')})`}
         options={IRRIGATION_TYPES}

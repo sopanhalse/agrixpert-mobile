@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { HelperText, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { Grid } from '@/components/Grid';
 import { LogoutButton } from '@/components/LogoutButton';
 import { call } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
@@ -85,21 +86,23 @@ export default function FarmerProfileScreen() {
         </>
       }
     >
-      {input('name', t('farmerProfile.name'), { autoComplete: 'name' })}
-      {input('state', t('farmerProfile.state'))}
-      {input('district', t('farmerProfile.district'))}
-      {input('taluka', t('farmerProfile.taluka'))}
-      {input('village', t('farmerProfile.village'))}
-      {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, {
-        keyboardType: 'email-address',
-        autoCapitalize: 'none',
-        error: !emailOk,
-      })}
-      {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
-      {input('experience', `${t('farmerProfile.experience')} (${t('common.optional')})`, {
-        keyboardType: 'number-pad',
-        maxLength: 2,
-      })}
+      <Grid>
+        {input('name', t('farmerProfile.name'), { autoComplete: 'name' })}
+        {input('state', t('farmerProfile.state'))}
+        {input('district', t('farmerProfile.district'))}
+        {input('taluka', t('farmerProfile.taluka'))}
+        {input('village', t('farmerProfile.village'))}
+        {input('email', `${t('farmerProfile.email')} (${t('common.optional')})`, {
+          keyboardType: 'email-address',
+          autoCapitalize: 'none',
+          error: !emailOk,
+        })}
+        {!emailOk ? <HelperText type="error">{t('farmerProfile.emailInvalid')}</HelperText> : null}
+        {input('experience', `${t('farmerProfile.experience')} (${t('common.optional')})`, {
+          keyboardType: 'number-pad',
+          maxLength: 2,
+        })}
+      </Grid>
       {error ? <HelperText type="error">{error}</HelperText> : null}
     </Screen>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Platform } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { HelperText, Text, TextInput } from 'react-native-paper';
@@ -38,6 +39,7 @@ export default function LoginScreen() {
 
   return (
     <Screen
+      layout="auth"
       title={t('login.title')}
       subtitle={t('login.subtitle')}
       footer={
@@ -57,6 +59,7 @@ export default function LoginScreen() {
         keyboardType="phone-pad"
         autoComplete="tel"
         maxLength={10}
+        onSubmitEditing={Platform.OS === 'web' && valid && !busy ? sendCode : undefined}
         left={<TextInput.Affix text="+91" />}
         style={{ fontSize: 22 }}
       />

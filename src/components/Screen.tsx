@@ -1,22 +1,31 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text } from 'react-native-paper';
 
-interface Props {
+export interface ScreenProps {
   title: string;
   subtitle?: string;
   children: ReactNode;
   footer?: ReactNode;
   /** Set on screens shown under a navigation header, which already covers the top inset. */
   belowHeader?: boolean;
+  /** Website only (Screen.web.tsx): a wide page, a form in a panel (default), or the login page. */
+  layout?: 'page' | 'form' | 'auth';
 }
 
 /** Standard screen: large title, scrollable body, primary action pinned at the bottom. */
-export function Screen({ title, subtitle, children, footer, belowHeader }: Props) {
+export function Screen({ title, subtitle, children, footer, belowHeader }: ScreenProps) {
+  const headerHeight = useHeaderHeight();
   return (
     <SafeAreaView style={styles.safe} edges={belowHeader ? ['bottom', 'left', 'right'] : undefined}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* Android draws edge to edge and no longer shrinks the window for the keyboard, so both platforms need this. */}
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior="padding"
+        keyboardVerticalOffset={belowHeader ? headerHeight : 0}
+      >
         <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <Text variant="headlineMedium" style={styles.title}>
             {title}

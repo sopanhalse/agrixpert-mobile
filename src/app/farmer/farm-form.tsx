@@ -7,6 +7,7 @@ import * as Location from 'expo-location';
 import { Button, HelperText, Text, TextInput } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
+import { Grid } from '@/components/Grid';
 import { ChipSelect } from '@/components/ChipSelect';
 import { call } from '@/lib/api';
 import { AREA_UNITS, IRRIGATION_TYPES, SOIL_TYPES, TENURES, WATER_SOURCES } from '@/lib/enums';
@@ -50,6 +51,18 @@ export default function FarmFormScreen() {
   const [locating, setLocating] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // After a page refresh on the website the profile arrives later: fill the address fields still empty.
+  useEffect(() => {
+    if (!profile || editing) return;
+    setText((s) => ({
+      ...s,
+      state: s.state || (profile.state ?? ''),
+      district: s.district || (profile.district ?? ''),
+      taluka: s.taluka || (profile.taluka ?? ''),
+      village: s.village || (profile.village ?? ''),
+    }));
+  }, [profile, editing]);
 
   // When editing, fill the form once the farm has loaded.
   const farm = existing.data;
@@ -149,8 +162,10 @@ export default function FarmFormScreen() {
         </BigButton>
       }
     >
-      {input('name', t('farmForm.name'), { placeholder: t('farmForm.namePlaceholder') })}
-      {input('area', t('farmForm.area'), { keyboardType: 'decimal-pad', maxLength: 8 })}
+      <Grid>
+        {input('name', t('farmForm.name'), { placeholder: t('farmForm.namePlaceholder') })}
+        {input('area', t('farmForm.area'), { keyboardType: 'decimal-pad', maxLength: 8 })}
+      </Grid>
       <ChipSelect
         label={t('farmForm.areaUnit')}
         options={AREA_UNITS}
@@ -162,10 +177,12 @@ export default function FarmFormScreen() {
       <Text variant="titleMedium" style={styles.section}>
         {t('farmForm.location')}
       </Text>
-      {input('state', t('farmerProfile.state'))}
-      {input('district', t('farmerProfile.district'))}
-      {input('taluka', t('farmerProfile.taluka'))}
-      {input('village', t('farmerProfile.village'))}
+      <Grid>
+        {input('state', t('farmerProfile.state'))}
+        {input('district', t('farmerProfile.district'))}
+        {input('taluka', t('farmerProfile.taluka'))}
+        {input('village', t('farmerProfile.village'))}
+      </Grid>
       {locationAllowed ? (
         <View style={styles.gps}>
           <Button mode="outlined" icon="crosshairs-gps" onPress={useGps} loading={locating} disabled={locating}>
@@ -187,10 +204,38 @@ export default function FarmFormScreen() {
       <Text variant="titleMedium" style={styles.section}>
         {t('farmForm.details')} ({t('common.optional')})
       </Text>
-      <ChipSelect label={t('farmForm.soilType')} options={SOIL_TYPES} value={soilType} onChange={setSoilType} optionLabel={(v) => t(`enums.soilType.${v}`)} clearable />
-      <ChipSelect label={t('farmForm.irrigationType')} options={IRRIGATION_TYPES} value={irrigationType} onChange={setIrrigationType} optionLabel={(v) => t(`enums.irrigation.${v}`)} clearable />
-      <ChipSelect label={t('farmForm.waterSource')} options={WATER_SOURCES} value={waterSource} onChange={setWaterSource} optionLabel={(v) => t(`enums.waterSource.${v}`)} clearable />
-      <ChipSelect label={t('farmForm.tenure')} options={TENURES} value={tenure} onChange={setTenure} optionLabel={(v) => t(`enums.tenure.${v}`)} clearable />
+      <ChipSelect
+        label={t('farmForm.soilType')}
+        options={SOIL_TYPES}
+        value={soilType}
+        onChange={setSoilType}
+        optionLabel={(v) => t(`enums.soilType.${v}`)}
+        clearable
+      />
+      <ChipSelect
+        label={t('farmForm.irrigationType')}
+        options={IRRIGATION_TYPES}
+        value={irrigationType}
+        onChange={setIrrigationType}
+        optionLabel={(v) => t(`enums.irrigation.${v}`)}
+        clearable
+      />
+      <ChipSelect
+        label={t('farmForm.waterSource')}
+        options={WATER_SOURCES}
+        value={waterSource}
+        onChange={setWaterSource}
+        optionLabel={(v) => t(`enums.waterSource.${v}`)}
+        clearable
+      />
+      <ChipSelect
+        label={t('farmForm.tenure')}
+        options={TENURES}
+        value={tenure}
+        onChange={setTenure}
+        optionLabel={(v) => t(`enums.tenure.${v}`)}
+        clearable
+      />
       {error ? <HelperText type="error">{error}</HelperText> : null}
     </Screen>
   );

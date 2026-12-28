@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppFrame } from '@/components/AppFrame';
 import i18n from '@/lib/i18n';
 import { persistOptions, queryClient } from '@/lib/queryClient';
 import { useSession } from '@/lib/session';
@@ -27,7 +28,9 @@ export default function RootLayout() {
       <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
         <PaperProvider theme={theme}>
           <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
+          <AppFrame>
+            <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
+          </AppFrame>
         </PaperProvider>
       </PersistQueryClientProvider>
     </SafeAreaProvider>
