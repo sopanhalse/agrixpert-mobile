@@ -19,25 +19,36 @@ export class PhotoUnreadableError extends Error {}
 const MAX_EDGE = 1600;
 const JPEG_QUALITY = 0.7;
 const ATTEMPTS = 3;
+/** Enough for a photo on 2G; after that the connection has stalled. */
+const UPLOAD_TIMEOUT_MS = 120_000;
 
-/** Opens the camera or the gallery. Returns null if the user cancels or denies permission. */
+/** One photo, or null if the user cancels or denies permission. */
 export async function pickPhoto(source: 'camera' | 'gallery'): Promise<LocalPhoto | null> {
+  return (await pickPhotos(source, 1))[0] ?? null;
+}
+
+/** Opens the camera (one photo) or the gallery (up to `limit`). Empty if the user cancels or denies permission. */
+export async function pickPhotos(source: 'camera' | 'gallery', limit: number): Promise<LocalPhoto[]> {
   // Browsers have no permission step, and only open the picker directly from the button press.
   if (Platform.OS !== 'web') {
     const permission =
       source === 'camera'
         ? await ImagePicker.requestCameraPermissionsAsync()
         : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return null;
+    if (!permission.granted) return [];
   }
   const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, exif: false };
   const result =
     source === 'camera'
       ? await ImagePicker.launchCameraAsync(options)
-      : await ImagePicker.launchImageLibraryAsync(options);
-  if (result.canceled || result.assets.length === 0) return null;
-  const asset = result.assets[0];
-  return { uri: asset.uri, width: asset.width };
+      : await ImagePicker.launchImageLibraryAsync({
+          ...options,
+          allowsMultipleSelection: limit > 1,
+          selectionLimit: limit,
+        });
+  if (result.canceled) return [];
+  // Browsers ignore selectionLimit.
+  return result.assets.slice(0, limit).map(({ uri, width }) => ({ uri, width }));
 }
 
 /** Resizes to at most MAX_EDGE wide and re-encodes as JPEG, which also strips EXIF/GPS metadata. */
@@ -67,14 +78,19 @@ export async function uploadPhoto(photo: LocalPhoto, purpose: Purpose): Promise<
         body: { purpose, contentType: 'image/jpeg', sizeBytes: size },
       }),
     );
+    const stalled = new AbortController();
+    const timer = setTimeout(() => stalled.abort(), UPLOAD_TIMEOUT_MS);
     const put = await fetch(String(presign.uploadUrl), {
       method: presign.method,
       headers: presign.headers,
       body: bytes,
-    }).catch((e: unknown) => {
-      // The request itself failed, so the connection did. The app treats TypeError as "no network".
-      throw new TypeError(e instanceof Error ? e.message : String(e));
-    });
+      signal: stalled.signal,
+    })
+      .catch((e: unknown) => {
+        // The request itself failed, so the connection did. The app treats TypeError as "no network".
+        throw new TypeError(e instanceof Error ? e.message : String(e));
+      })
+      .finally(() => clearTimeout(timer));
     if (!put.ok) throw new TypeError(`Upload failed with ${put.status}`);
     return presign.uploadId;
   });

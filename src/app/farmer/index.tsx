@@ -7,15 +7,17 @@ import { ChangeLanguageButton } from '@/components/ChangeLanguageButton';
 import { LogoutButton } from '@/components/LogoutButton';
 import { EmptyNote } from '@/components/EmptyNote';
 import { Grid } from '@/components/Grid';
+import { ProblemList } from '@/components/ProblemList';
 import { QueryState } from '@/components/QueryState';
 import { useFarms } from '@/lib/farmData';
 import { useMe } from '@/lib/useMe';
 
-/** Farmer home: the list of farms (spec 3.2). Problem reporting arrives in M3. */
+/** Farmer home: report a problem, the list of farms (spec 3.2) and the problems reported so far. */
 export default function FarmerHome() {
   const { t } = useTranslation();
   const me = useMe();
   const farms = useFarms();
+  const hasFarms = !!farms.data?.length;
 
   return (
     <Screen
@@ -23,7 +25,12 @@ export default function FarmerHome() {
       title={t('home.farmerTitle', { name: me.data?.farmerProfile?.name ?? '' })}
       footer={
         <>
-          <BigButton icon="plus" onPress={() => router.push('/farmer/farm-form')}>
+          {hasFarms ? (
+            <BigButton icon="alert-circle-outline" onPress={() => router.push('/farmer/report-problem')}>
+              {t('problem.report')}
+            </BigButton>
+          ) : null}
+          <BigButton icon="plus" mode={hasFarms ? 'outlined' : 'contained'} onPress={() => router.push('/farmer/farm-form')}>
             {t('farms.add')}
           </BigButton>
           <ChangeLanguageButton />
@@ -50,6 +57,7 @@ export default function FarmerHome() {
           ))}
         </Grid>
       </QueryState>
+      <ProblemList />
     </Screen>
   );
 }

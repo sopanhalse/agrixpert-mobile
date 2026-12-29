@@ -22,8 +22,10 @@ export function fromIsoDate(iso: string): Date {
 // Marathi defaults to Devanagari digits; -u-nu-latn keeps 0-9 like the rest of the app.
 const DATE_LOCALES: Record<string, string> = { hi: 'hi-IN', mr: 'mr-IN-u-nu-latn' };
 
+/** A calendar day (YYYY-MM-DD) or a moment (ISO timestamp, shown as its day in India). */
 export function formatDate(iso: string, language: string): string {
-  return fromIsoDate(iso).toLocaleDateString(DATE_LOCALES[language] ?? 'en-IN', {
+  const day = iso.length > 10 ? toIsoDate(new Date(iso)) : iso;
+  return fromIsoDate(day).toLocaleDateString(DATE_LOCALES[language] ?? 'en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

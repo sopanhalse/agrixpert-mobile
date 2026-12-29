@@ -98,7 +98,11 @@
     "DOCUMENT_NOT_FOUND": "This document was not found.",
     "EXPERT_NOT_FOUND": "This expert was not found.",
     "ROLE_NOT_ALLOWED": "This number cannot be used in this app. Use another number.",
-    "CHECK_FIELDS": "Please check: {{fields}}"
+    "CHECK_FIELDS": "Please check: {{fields}}",
+    "PROBLEM_NOT_FOUND": "This problem report was not found.",
+    "PROBLEM_CATEGORY_NOT_FOUND": "This problem type is no longer available. Choose another one.",
+    "PROBLEM_ANSWER_INVALID": "One of the answers is no longer available. Choose it again.",
+    "SUGGESTION_CONSENT_REQUIRED": "You have not allowed suggestions."
   },
   "photo": {
     "camera": "Take photo",
@@ -338,6 +342,36 @@
       "PROFESSIONAL_CERTIFICATE": "Experience or professional certificate",
       "ORGANIZATION_AFFILIATION": "Organization ID or letter"
     }
+  },
+  "problem": {
+    "report": "Report a problem",
+    "reportTitle": "Report a crop problem",
+    "reportSubtitle": "It takes about a minute.",
+    "send": "Send report",
+    "farm": "Farm",
+    "crop": "Crop",
+    "category": "What is the problem?",
+    "photos": "Photos",
+    "photosHint": "Add 1 to {{max}} clear photos. Added: {{count}}",
+    "addPhotos": "Add photos",
+    "photoNumber": "Photo {{number}}",
+    "photosFailed": "Some photos were not uploaded. Try them again or remove them.",
+    "description": "Anything else?",
+    "descriptionPlaceholder": "e.g. What you noticed first",
+    "needed": "Choose a crop and a problem, and add at least one photo.",
+    "needFarm": "Add your farm first, then report the problem.",
+    "needCrop": "Add the crop first, then report the problem.",
+    "resumed": "We kept your unsent report.",
+    "startAgain": "Start again",
+    "listTitle": "Reported problems",
+    "showAll": "Show all ({{count}})",
+    "reportedOn": "Reported on {{date}}",
+    "saved": "Your report is saved.",
+    "suggestedType": "Suggested expert type",
+    "preliminary": "Preliminary, not advice",
+    "alternatives": "Can also help: {{names}}",
+    "noSuggestion": "You have not allowed suggestions, so none is shown.",
+    "nextStep": "Soon you will be able to choose an expert here."
   },
   "web": {
     "home": "Home",
