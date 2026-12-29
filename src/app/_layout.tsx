@@ -14,6 +14,8 @@ import { theme } from '@/theme';
 export default function RootLayout() {
   const hydrate = useSession((s) => s.hydrate);
   const language = useSession((s) => s.language);
+  // Until the saved session is read, stay on the opened page instead of sending a signed-in user away.
+  const allowed = useSession((s) => !s.hydrated || !!s.accessToken);
 
   useEffect(() => {
     hydrate();
@@ -29,7 +31,16 @@ export default function RootLayout() {
         <PaperProvider theme={theme}>
           <StatusBar style="dark" />
           <AppFrame>
-            <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
+            <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
+              {/* Signed out, or the session ended: these open the start page, which leads to login. */}
+              <Stack.Protected guard={allowed}>
+                <Stack.Screen name="farmer" />
+                <Stack.Screen name="expert" />
+                <Stack.Screen name="consents" />
+                <Stack.Screen name="farmer-registration" />
+                <Stack.Screen name="expert-registration" />
+              </Stack.Protected>
+            </Stack>
           </AppFrame>
         </PaperProvider>
       </PersistQueryClientProvider>
