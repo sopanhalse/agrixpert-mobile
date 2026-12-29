@@ -102,7 +102,9 @@
     "PROBLEM_NOT_FOUND": "This problem report was not found.",
     "PROBLEM_CATEGORY_NOT_FOUND": "This problem type is no longer available. Choose another one.",
     "PROBLEM_ANSWER_INVALID": "One of the answers is no longer available. Choose it again.",
-    "SUGGESTION_CONSENT_REQUIRED": "You have not allowed suggestions."
+    "SUGGESTION_CONSENT_REQUIRED": "You have not allowed suggestions.",
+    "EXPERT_NOT_VERIFIED": "You can set this once you are verified.",
+    "WORKING_HOURS_INVALID": "Give each day a start time before its end time."
   },
   "photo": {
     "camera": "Take photo",
@@ -370,8 +372,93 @@
     "suggestedType": "Suggested expert type",
     "preliminary": "Preliminary, not advice",
     "alternatives": "Can also help: {{names}}",
-    "noSuggestion": "You have not allowed suggestions, so none is shown.",
-    "nextStep": "Soon you will be able to choose an expert here."
+    "noSuggestion": "You have not allowed suggestions, so none is shown."
+  },
+  "experts": {
+    "title": "Find an expert",
+    "subtitle": "Only experts verified by AgriXpert. Best match first.",
+    "type": "Type of expert",
+    "suggestedType": "{{type}} (suggested)",
+    "allTypes": "All types of experts",
+    "availability": "Availability",
+    "language": "Languages",
+    "location": "Location",
+    "ratingFilter": "Rating",
+    "ratingFrom": "{{rating}} stars or more",
+    "yearsFrom": "{{years}} years or more",
+    "filters": "Filters",
+    "filtersCount": "Filters ({{count}})",
+    "none": "No expert fits this yet. Try fewer filters.",
+    "showAll": "Show all experts",
+    "more": "Show more",
+    "rating": "{{rating}} ★ ({{count}} reviews)",
+    "noReviews": "No reviews yet",
+    "years": "Years of experience: {{count}}",
+    "consultations": "Consultations: {{count}}",
+    "knowsCrop": "Knows this crop: {{crop}}",
+    "rightType": "Right type of expert",
+    "yourLanguage": "Speaks your language",
+    "verified": "AgriXpert Verified Expert",
+    "about": "About",
+    "crops": "Crops they know well",
+    "checked": "Checked by AgriXpert",
+    "requestSoon": "Soon you will be able to send this expert a request.",
+    "documents": {
+      "GOVERNMENT_ID": "Government ID",
+      "EDUCATION": "Degree or diploma",
+      "PROFESSIONAL_CERTIFICATE": "Professional certificate",
+      "ORGANIZATION_AFFILIATION": "Organization"
+    }
+  },
+  "availability": {
+    "AVAILABLE": "Available now",
+    "BUSY": "Busy",
+    "OFFLINE": "Offline",
+    "backAt": "Back on {{time}}",
+    "repliesLater": "May reply later",
+    "title": "Are you available?",
+    "hours": "Working hours",
+    "setHours": "Set working hours",
+    "noHours": "No fixed hours. Farmers see the status you choose.",
+    "hoursHint": "Choose your days and time. Outside these hours farmers see you as offline.",
+    "days": "Days",
+    "from": "From",
+    "to": "To",
+    "earlier": "{{label}}: earlier",
+    "later": "{{label}}: later"
+  },
+  "ranking": {
+    "title": "How experts are ranked",
+    "intro": "The most important comes first.",
+    "noPaid": "Nobody can pay to be shown higher.",
+    "CROP": {
+      "title": "Your crop",
+      "body": "Experts who know your crop come first."
+    },
+    "SPECIALIZATION": {
+      "title": "Type of expert",
+      "body": "Experts of the type suggested for your problem."
+    },
+    "LANGUAGE": {
+      "title": "Language",
+      "body": "Experts who speak the language you use in the app."
+    },
+    "AVAILABILITY": {
+      "title": "Availability",
+      "body": "Experts who are available now."
+    },
+    "RATING": {
+      "title": "Rating",
+      "body": "Ratings from farmers. With fewer than {{count}} reviews, an expert counts as average."
+    },
+    "RESPONSE_TIME": {
+      "title": "Reply time",
+      "body": "Experts who usually reply faster."
+    },
+    "EXPERIENCE": {
+      "title": "Experience",
+      "body": "Experts with more years of work."
+    }
   },
   "web": {
     "home": "Home",

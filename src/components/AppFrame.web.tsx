@@ -33,6 +33,7 @@ function TopBar() {
   const changeLanguage = useChangeLanguage();
   const logout = useLogout();
 
+  const onExperts = /^\/farmer\/(experts?|ranking)(\/|$)/.test(pathname);
   // The menu appears once registration is done: before that there is only one page to be on.
   const links: { href: Href; label: string; active: boolean }[] =
     isExpert && expert.data?.profile
@@ -42,7 +43,10 @@ function TopBar() {
           { href: '/expert/documents', label: t('expertHome.documents'), active: pathname === '/expert/documents' },
         ]
       : user?.role === 'FARMER' && user.registrationComplete
-        ? [{ href: '/farmer', label: t('farms.title'), active: pathname.startsWith('/farmer') }]
+        ? [
+            { href: '/farmer', label: t('farms.title'), active: pathname.startsWith('/farmer') && !onExperts },
+            { href: '/farmer/experts', label: t('experts.title'), active: onExperts },
+          ]
         : [];
   const name = isExpert ? expert.data?.profile?.name : user?.farmerProfile?.name;
 

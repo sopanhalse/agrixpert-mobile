@@ -54,6 +54,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/experts/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set the signed-in expert's status and weekly working hours. Verified experts only. */
+        put: operations["setAvailability"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/cycles/{cycleId}": {
         parameters: {
             query?: never;
@@ -479,7 +496,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Verified experts, optionally filtered. Ranking and paging arrive in M3. */
+        /**
+         * Verified experts, best match first
+         * @description The match* parameters only affect the order; all others leave out experts who do not fit. See /experts/ranking for how the order is made. Page with offset and limit.
+         */
         get: operations["list_2"];
         put?: never;
         post?: never;
@@ -497,6 +517,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["get_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/experts/ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How experts are ranked: the factors and their weights, most important first */
+        get: operations["expertRanking"];
         put?: never;
         post?: never;
         delete?: never;
@@ -712,6 +749,11 @@ export interface components {
             /** Format: int32 */
             yearCompleted?: number;
         };
+        AvailabilityResponse: {
+            /** @enum {string} */
+            status: "AVAILABLE" | "BUSY" | "OFFLINE";
+            workingHours: components["schemas"]["WorkingDay"][];
+        };
         CropRef: {
             /** Format: uuid */
             id: string;
@@ -756,6 +798,7 @@ export interface components {
             documents: components["schemas"]["DocumentResponse"][];
             missingForSubmission: string[];
             editable: boolean;
+            availability?: components["schemas"]["AvailabilityResponse"];
         };
         SpecializationResponse: {
             /** Format: uuid */
@@ -764,6 +807,19 @@ export interface components {
             names: {
                 [key: string]: string;
             };
+        };
+        WorkingDay: {
+            /** Format: int32 */
+            weekday: number;
+            /** @example 09:00 */
+            from: string;
+            /** @example 18:00 */
+            to: string;
+        };
+        AvailabilityRequest: {
+            /** @enum {string} */
+            status: "AVAILABLE" | "BUSY" | "OFFLINE";
+            workingHours: components["schemas"]["WorkingDay"][];
         };
         CycleRequest: {
             /** Format: uuid */
@@ -1124,6 +1180,26 @@ export interface components {
             averageRating?: number;
             /** Format: int32 */
             consultationCount: number;
+            /** Format: int32 */
+            reviewCount: number;
+            /** Format: int32 */
+            medianResponseMinutes?: number;
+            /** @enum {string} */
+            availability: "AVAILABLE" | "BUSY" | "OFFLINE";
+            /** Format: date-time */
+            nextAvailableAt?: string;
+            workingHours: components["schemas"]["WorkingDay"][];
+        };
+        RankingFactorResponse: {
+            /** @enum {string} */
+            factor: "CROP" | "SPECIALIZATION" | "LANGUAGE" | "AVAILABILITY" | "RATING" | "RESPONSE_TIME" | "EXPERIENCE";
+            /** Format: int32 */
+            weight: number;
+        };
+        RankingResponse: {
+            factors: components["schemas"]["RankingFactorResponse"][];
+            /** Format: int32 */
+            minReviews: number;
         };
         AdminExpertSummary: {
             /** Format: uuid */
@@ -1273,6 +1349,30 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ExpertProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MyExpertResponse"];
+                };
+            };
+        };
+    };
+    setAvailability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AvailabilityRequest"];
             };
         };
         responses: {
@@ -2056,6 +2156,16 @@ export interface operations {
                 specializationId?: string;
                 cropId?: string;
                 language?: string;
+                state?: string;
+                district?: string;
+                availableNow?: boolean;
+                minRating?: number;
+                minExperience?: number;
+                matchCropId?: string;
+                matchSpecializationId?: string;
+                matchLanguage?: string;
+                offset?: number;
+                limit?: number;
             };
             header?: never;
             path?: never;
@@ -2092,6 +2202,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PublicExpertResponse"];
+                };
+            };
+        };
+    };
+    expertRanking: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RankingResponse"];
                 };
             };
         };

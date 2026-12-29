@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Card, HelperText, Icon, List, Text } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
+import { AvailabilityCard } from '@/components/AvailabilityCard';
 import { BigButton } from '@/components/BigButton';
 import { ChangeLanguageButton } from '@/components/ChangeLanguageButton';
 import { LogoutButton } from '@/components/LogoutButton';
@@ -83,6 +84,8 @@ export default function ExpertHome() {
                 </Card.Content>
               ) : null}
             </Card>
+
+            {data.status === 'VERIFIED' && data.availability ? <AvailabilityCard availability={data.availability} /> : null}
 
             <List.Section style={Platform.OS === 'web' ? styles.stepsWeb : undefined}>
               <List.Item

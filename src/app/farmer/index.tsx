@@ -1,6 +1,7 @@
+import { Platform } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Card, Text } from 'react-native-paper';
+import { Button, Card, Text } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
 import { ChangeLanguageButton } from '@/components/ChangeLanguageButton';
@@ -58,6 +59,12 @@ export default function FarmerHome() {
         </Grid>
       </QueryState>
       <ProblemList />
+      {/* The website has this in its top bar. */}
+      {Platform.OS === 'web' ? null : (
+        <Button mode="outlined" icon="account-search" onPress={() => router.push('/farmer/experts')}>
+          {t('experts.title')}
+        </Button>
+      )}
     </Screen>
   );
 }

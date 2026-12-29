@@ -1,8 +1,9 @@
 import { Image, Platform, StyleSheet, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Card, Text } from 'react-native-paper';
 import { Screen } from '@/components/Screen';
+import { BigButton } from '@/components/BigButton';
 import { Columns } from '@/components/Columns';
 import { QueryState } from '@/components/QueryState';
 import { formatDate } from '@/lib/dates';
@@ -23,6 +24,16 @@ export default function ProblemScreen() {
       belowHeader
       title={p ? `${name(p.category.names)} · ${name(p.crop.names)}` : ''}
       subtitle={p ? t('problem.reportedOn', { date: formatDate(p.createdAt, i18n.language) }) : undefined}
+      footer={
+        p ? (
+          <BigButton
+            icon="account-search"
+            onPress={() => router.push({ pathname: '/farmer/experts', params: { problemId } })}
+          >
+            {t('experts.title')}
+          </BigButton>
+        ) : undefined
+      }
     >
       <QueryState query={problem}>
         {p ? (
@@ -104,9 +115,6 @@ function SuggestedType({ problem }: { problem: Problem }) {
         ) : (
           <Text variant="bodyLarge">{t('problem.noSuggestion')}</Text>
         )}
-        <Text variant="bodyMedium" style={styles.muted}>
-          {t('problem.nextStep')}
-        </Text>
       </Card.Content>
     </Card>
   );

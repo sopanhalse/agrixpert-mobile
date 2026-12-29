@@ -31,3 +31,28 @@ export function formatDate(iso: string, language: string): string {
     year: 'numeric',
   });
 }
+
+/** "09:00" or "09:00:00" as a clock time in the app language. */
+export function formatTime(time: string, language: string): string {
+  const [h, m] = time.split(':').map(Number);
+  return new Date(2024, 0, 1, h, m).toLocaleTimeString(DATE_LOCALES[language] ?? 'en-IN', {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
+/** Name of a weekday, 1 = Monday to 7 = Sunday. */
+export function weekdayName(weekday: number, language: string, style: 'long' | 'short' = 'long'): string {
+  // 1 January 2024 was a Monday.
+  return new Date(2024, 0, weekday, 12).toLocaleDateString(DATE_LOCALES[language] ?? 'en-IN', { weekday: style });
+}
+
+/** Weekday and time in India, e.g. "Monday, 9:00 am". */
+export function formatWeekdayTime(iso: string, language: string): string {
+  return new Date(iso).toLocaleString(DATE_LOCALES[language] ?? 'en-IN', {
+    weekday: 'long',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'Asia/Kolkata',
+  });
+}
