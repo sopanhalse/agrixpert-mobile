@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
+import { clearDraft } from '@/lib/problemDraft';
 import { persister } from '@/lib/queryClient';
 import { useSession } from '@/lib/session';
 
@@ -14,6 +15,7 @@ export function useLogout() {
     await clear();
     // Shared phones are common: remove this farmer's cached farms and photos links from the device.
     queryClient.clear();
+    clearDraft();
     await persister.removeClient();
     router.replace('/');
   };

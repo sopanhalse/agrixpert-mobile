@@ -6,6 +6,7 @@ import { Screen } from '@/components/Screen';
 import { BigButton } from '@/components/BigButton';
 import { Columns } from '@/components/Columns';
 import { EmptyNote } from '@/components/EmptyNote';
+import { ProblemList } from '@/components/ProblemList';
 import { QueryState } from '@/components/QueryState';
 import { formatDate } from '@/lib/dates';
 import { ACTIVITY_ICONS } from '@/lib/enums';
@@ -28,14 +29,29 @@ export default function CycleDetailScreen() {
       title={c ? `${cropName(c.crop)}${c.variety ? ` · ${c.variety}` : ''}` : ''}
       subtitle={c ? t('farm.sownOn', { date: formatDate(c.sowingDate, i18n.language) }) : undefined}
       footer={
-        active ? (
-          <BigButton icon="plus" onPress={() => router.push({ pathname: '/farmer/log-activity/[cycleId]', params: { cycleId } })}>
-            {t('cycle.logActivity')}
-          </BigButton>
+        c ? (
+          <>
+            <BigButton
+              icon="alert-circle-outline"
+              onPress={() => router.push({ pathname: '/farmer/report-problem', params: { cycleId } })}
+            >
+              {t('problem.report')}
+            </BigButton>
+            {active ? (
+              <BigButton
+                icon="plus"
+                mode="outlined"
+                onPress={() => router.push({ pathname: '/farmer/log-activity/[cycleId]', params: { cycleId } })}
+              >
+                {t('cycle.logActivity')}
+              </BigButton>
+            ) : null}
+          </>
         ) : undefined
       }
     >
       <Columns aside={<QueryState query={cycle}>{c ? <Summary cycle={c} /> : null}</QueryState>}>
+        <ProblemList cycleId={cycleId} />
         <Text variant="titleLarge">{t('cycle.timeline')}</Text>
         <QueryState query={activities}>
           {activities.data?.length === 0 ? <EmptyNote icon="notebook-outline">{t('cycle.noActivities')}</EmptyNote> : null}

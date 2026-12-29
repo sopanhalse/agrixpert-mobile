@@ -2,7 +2,7 @@ import { createElement, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Link, usePathname, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Icon, Text } from 'react-native-paper';
+import { Button, Icon, IconButton, Text } from 'react-native-paper';
 import { SUPPORTED_LANGUAGES } from '@/i18n/resources';
 import { useMyExpert } from '@/lib/expertData';
 import { useSession } from '@/lib/session';
@@ -84,7 +84,10 @@ function TopBar() {
             {name}
           </Text>
         ) : null}
-        {signedIn ? (
+        {signedIn && narrow ? (
+          <IconButton icon="logout" iconColor={web.green} accessibilityLabel={t('common.logout')} onPress={logout} />
+        ) : null}
+        {signedIn && !narrow ? (
           <Button compact icon="logout" onPress={logout}>
             {t('common.logout')}
           </Button>

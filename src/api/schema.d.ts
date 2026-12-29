@@ -87,6 +87,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/problems": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The caller's reported problems, newest first; optionally of one crop cycle */
+        get: operations["listProblems"];
+        put?: never;
+        /** Report a crop problem with 1 to 5 photos. 201 when created, 200 when this client id already exists. */
+        post: operations["report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/role": {
         parameters: {
             query?: never;
@@ -395,6 +413,57 @@ export interface paths {
             cookie?: never;
         };
         get: operations["specializations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/problems/{problemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One reported problem */
+        get: operations["getProblem"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/problems/{problemId}/suggested-type": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suggested expert type (preliminary, not advice), chosen by fixed rules. 403 SUGGESTION_CONSENT_REQUIRED if the farmer did not allow suggestions. */
+        get: operations["suggestedType"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/problem-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Problem categories with their questions, for pickers */
+        get: operations["problemCategories"];
         put?: never;
         post?: never;
         delete?: never;
@@ -759,7 +828,7 @@ export interface components {
         };
         PresignRequest: {
             /** @enum {string} */
-            purpose: "CROP_ACTIVITY_PHOTO" | "SOIL_REPORT" | "EXPERT_PHOTO" | "EXPERT_DOCUMENT";
+            purpose: "CROP_ACTIVITY_PHOTO" | "PROBLEM_PHOTO" | "SOIL_REPORT" | "EXPERT_PHOTO" | "EXPERT_DOCUMENT";
             contentType: string;
             /** Format: int64 */
             sizeBytes: number;
@@ -775,6 +844,58 @@ export interface components {
             };
             /** Format: date-time */
             expiresAt: string;
+        };
+        ProblemRequest: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            cycleId: string;
+            /** Format: uuid */
+            categoryId: string;
+            description?: string;
+            answers?: {
+                [key: string]: string;
+            };
+            photoUploadIds: string[];
+        };
+        NamedItem: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+        };
+        ProblemAnswerResponse: {
+            questionCode: string;
+            question: {
+                [key: string]: string;
+            };
+            optionCode: string;
+            answer: {
+                [key: string]: string;
+            };
+        };
+        ProblemResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            farmId: string;
+            /** Format: uuid */
+            cycleId: string;
+            crop: components["schemas"]["NamedItem"];
+            category: components["schemas"]["NamedItem"];
+            description?: string;
+            answers: components["schemas"]["ProblemAnswerResponse"][];
+            photoUrls: string[];
+            /** @description Left out if the farmer has not allowed suggestions */
+            suggestedType?: components["schemas"]["SuggestedTypeResponse"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        SuggestedTypeResponse: {
+            suggested: components["schemas"]["NamedItem"];
+            alternatives: components["schemas"]["NamedItem"][];
         };
         ChooseRoleRequest: {
             /** @enum {string} */
@@ -946,6 +1067,40 @@ export interface components {
         };
         UpdateMeRequest: {
             language?: string;
+        };
+        ProblemSummaryResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            farmId: string;
+            /** Format: uuid */
+            cycleId: string;
+            crop: components["schemas"]["NamedItem"];
+            category: components["schemas"]["NamedItem"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ProblemCategoryResponse: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+            questions: components["schemas"]["ProblemQuestionResponse"][];
+        };
+        ProblemOptionResponse: {
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+        };
+        ProblemQuestionResponse: {
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+            options: components["schemas"]["ProblemOptionResponse"][];
         };
         PublicExpertResponse: {
             /** Format: uuid */
@@ -1200,6 +1355,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PresignResponse"];
+                };
+            };
+        };
+    };
+    listProblems: {
+        parameters: {
+            query?: {
+                cycleId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProblemSummaryResponse"][];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProblemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProblemResponse"];
                 };
             };
         };
@@ -1781,6 +1982,70 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SpecializationResponse"][];
+                };
+            };
+        };
+    };
+    getProblem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                problemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProblemResponse"];
+                };
+            };
+        };
+    };
+    suggestedType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                problemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SuggestedTypeResponse"];
+                };
+            };
+        };
+    };
+    problemCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProblemCategoryResponse"][];
                 };
             };
         };
